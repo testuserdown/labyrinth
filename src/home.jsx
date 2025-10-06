@@ -8,6 +8,11 @@ import { Result } from "./components/result";
 import music from "./assets/music.mp3";
 import lock from "./assets/zincir3.gif";
 
+const env = window.__ENV || {
+  TITLE: "THE LABYRINTH OF THE MIND",
+  X: "https://x.com/new",
+};
+
 export const App = () => {
   const [glitch, setGlitch] = useState(false);
   const [room, setRoom] = useState(null);
@@ -73,7 +78,7 @@ export const App = () => {
       ) : (
         <>
           <div className="labyrinth">
-            <h1 className="title">THE LABYRINTH OF THE MIND</h1>
+            <h1 className="title">{env.TITLE}</h1>
             <p className="subtitle">CHOOSE A ROOM</p>
             <div className="rooms">
               {rooms.map((room) => (
@@ -97,16 +102,12 @@ export const App = () => {
                     </div>
                   </div>
                   {!room.avaible && (
-                    <img
-                      src={lock}
-                      alt="lock"
-                      className="lock"
-                    />
+                    <img src={lock} alt="lock" className="lock" />
                   )}
                 </div>
               ))}
             </div>
-            <Button text={"FOLLOW  X"} />
+            <Button text={"FOLLOW  X"}  action={()=> window.open(env.X, "_blank")} />
           </div>
           <Background />
         </>
